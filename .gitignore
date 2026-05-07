@@ -1,0 +1,13 @@
+*.exe
+*.o
+*.a
+*.m
+*.log
+*.bash
+.vscode/
+tags
+*.csv
+make.inc
+INCLUDE/tags
+SRC/tags
+TEST/tags
