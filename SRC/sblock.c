@@ -5,12 +5,12 @@
 #include <stdlib.h>
 #include <math.h>
 
-void sqrtm_base(int n, float *T, int ldT, float *U, int ldU){
+void ssqrtm_base(int n, float *T, int ldT, float *U, int ldU){
 
     int *position = malloc(n * sizeof(int));
     int *size = malloc(n * sizeof(int));
     int nb = 0, isgn = 1, ldC = 2, pi, pj, ni, nj, ks, kw, info;
-    float salpha = 1.0, sgamma = -1.0, scale, local[4] = {0};
+    float salpha = 1.0, sgamma = -1.0, scale, local[4] = {0.0};
 
     /* Identify the number of blocks and their respective block sizes.
     Compute the square root of each diagonal block of U (either 1 x 1 or 2 x 2). */
@@ -18,7 +18,7 @@ void sqrtm_base(int n, float *T, int ldT, float *U, int ldU){
         position[nb] = j;
         if (j + 1 < n && T[(j+1) + j*ldT] != 0.0f){
             size[nb] = 2;
-            sqrt2(&T[j + j*ldT], ldT, &U[j + j*ldU], ldU);
+            ssqrt2(&T[j + j*ldT], ldT, &U[j + j*ldU], ldU);
             j = j + 2;
         } else {
             size[nb] = 1;
@@ -47,12 +47,12 @@ void sqrtm_base(int n, float *T, int ldT, float *U, int ldU){
 }
 
 /* Compute the square root of a 2 x 2 matrix. */
-void sqrt2(float *A, int ldA, float *U, int ldU){
-        
+void ssqrt2(float *A, int ldA, float *U, int ldU){
+
     float a = A[0], b = A[ldA], c = A[1], d = A[1 + ldA];
     float s = sqrtf(a * d - b * c);
     float scale = sqrtf(a + d + 2.0f * s);
-    
+
     U[0] = (a + s) / scale;
     U[1] = c / scale;
     U[ldU] = b / scale;

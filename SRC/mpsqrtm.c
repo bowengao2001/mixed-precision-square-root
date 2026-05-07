@@ -46,7 +46,7 @@ int mpsqrtm(int n, double *A, int ldA, int NB, float *works, int lwork, int *bwo
     pos[num_blocks] = n;
     for (int j = 0; j < num_blocks; j++){
         pj = pos[j]; nj = sz[j];
-        sqrtm_base(nj, &As[pj + pj * ldA], ldA, &U[pj + pj * n], ldA); /* Compute each diagonal block of U */
+        ssqrtm_base(nj, &As[pj + pj * ldA], ldA, &U[pj + pj * n], ldA); /* Compute each diagonal block of U */
         for (int i = j - 1; i >= 0; i--){ /* Compute each off-diagonal block of U */
             pi = pos[i]; ni = sz[i];
             slacpy_("A", &ni, &nj, &As[pi + pj * ldA], &ldA, C, &ldC);
