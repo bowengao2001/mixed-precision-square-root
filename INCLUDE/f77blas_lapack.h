@@ -87,6 +87,11 @@ void dgees_(char *jobvs, char *sort, int (*select)(double*, double*), int *n,
         double *A, int *ldA, int *sdim, double *wr, double *wi, double *vs,
         int *ldvs, double *work, int *lwork, int *bwork, int *info);
 
+void ssyev_(char *jobz, char *uplo, int *n, float *A, int *ldA,
+        float *w, float *work, int *lwork, int *info);
+void dsyev_(char *jobz, char *uplo, int *n, double *A, int *ldA,
+        double *w, double *work, int *lwork, int *info);
+
 void strsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, float *a, int *ldA, 
         float *b, int *ldB, float *c, int *ldC, float *scale, int *info);
 void dtrsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, double *a, int *ldA, 

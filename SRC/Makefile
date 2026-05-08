@@ -1,7 +1,7 @@
 include ../make.inc
 
 MYLIBLU = $(TOPDIR)/LIB/libsqrtm.a
-OBJS = mpsqrtm.o dsqrtm.o sblock.o dblock.o inner.o my_wtime.o
+OBJS = mpsymsqrtm.o mpsqrtm.o dsymsqrtm.o dsqrtm.o sblock.o dblock.o inner.o my_wtime.o
 
 .PHONY: all clean
 

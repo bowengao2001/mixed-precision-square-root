@@ -33,7 +33,7 @@ int main(int argc, char *argv[]){
 
     int repeat = (int)(atoi(argv[2]));
     double *timelist = (double *)malloc(repeat * sizeof(double));
-    double *timeout = (double*) calloc(6 * repeat, sizeof(double));
+    double *timeout = (double *)calloc(11 * repeat, sizeof(double));
 
     if (*argv[1] == 'M') /* Mixed precision algorithm with qr in single */
         option = 1;
@@ -49,11 +49,10 @@ int main(int argc, char *argv[]){
     /* Heatup */
     for (int i = 0; i < 1; i ++){
         dgenmat(n, n, A, ldA);
-        if (option == 1){
+        if (option == 1)
             mpsqrtm(n, A, ldA, NB, works, lwork, bwork, maxiter, info);
-        } else {
+        else
             dsqrtm(n, A, ldA, NB, work, lwork, bwork, info);
-        }
     }
 
     /* Start tests */
@@ -69,7 +68,7 @@ int main(int argc, char *argv[]){
             dsqrtm(n, A, ldA, NB, work, lwork, bwork, info);
             t2 = my_wtime();
             for (int j = 8; j < 11; j++)
-                timeout[11 * i + j] = work[j];
+                timeout[11 * i + j] = work[j-8];
         }
         timelist[i] = t2 - t1;
     }

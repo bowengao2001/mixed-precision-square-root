@@ -9,7 +9,6 @@
 
 int dsqrtm(int n, double *A, int ldA, int NB, double *work, int lwork, int *bwork, int info){
 
-    double *X = (double *)malloc(n * n * sizeof(double));
     double *U = (double *)calloc(n * n, sizeof(double));
     double *wr = (double *)malloc(n * sizeof(double));
     double *wi = (double *)malloc(n * sizeof(double));
@@ -64,7 +63,7 @@ int dsqrtm(int n, double *A, int ldA, int NB, double *work, int lwork, int *bwor
     for (int i = 0; i < 3; i++)
         work[i] = time[i];
 
-    free(X); free(U); free(wr); free(wi); free(vs); free(temp); free(C); free(pos); free(sz);
+    free(U); free(wr); free(wi); free(vs); free(temp); free(C); free(pos); free(sz);
 
     return 0;
 }

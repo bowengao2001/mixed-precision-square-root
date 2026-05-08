@@ -1,5 +1,6 @@
 #include <math.h>
 #include "testfunc.h"
+#include "f77blas_lapack.h"
 
 /* Return a random number in [-1, 1]. */
 float srandunif(){
@@ -26,6 +27,33 @@ void dgenmat(int m, int n, double A[], int ldA){
             A[i + j*ldA] += drandunif();
         }
     }
+}
+
+void sgenspdmat(char uplo, int n, float A[], int ldA, void *work){
+
+    float one = 1.0, zero = 0.0;
+    float *Awork = (float *)work;
+
+    sgenmat(n, n, Awork, n);
+    ssyrk_(&uplo, "T", &n, &n, &one, Awork, &n, &zero, A, &ldA);
+
+    for (int i = 0; i < n; i++)
+        A[i + i * ldA] += (double) n / 2.0;
+}
+
+void dgenspdmat(char uplo, int n, double A[], int ldA, void *work){
+
+    double one = 1.0, zero = 0.0;
+    double *Awork = (double *)work;
+
+    dgenmat(n, n, Awork, n);
+    dsyrk_(&uplo, "T", &n, &n, &one, Awork, &n, &zero, A, &ldA);
+
+    for (int i = 0; i < n; i++)
+        A[i + i*ldA] += (double) n / 2.0;
+    for (int j = 0; j < n; j++)
+        for (int i = 0; i < j; i++)
+            A[i + j*ldA] = A[j + i*ldA];
 }
 
 /* Print a matrix. */
