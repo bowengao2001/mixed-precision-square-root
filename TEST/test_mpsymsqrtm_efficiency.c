@@ -30,7 +30,7 @@ int main(int argc, char *argv[]){
 
     int repeat = (int)(atoi(argv[2]));
     double *timelist = (double *)malloc(repeat * sizeof(double));
-    double *timeout = (double *)calloc(11 * repeat, sizeof(double));
+    double *timeout = (double *)calloc(8 * repeat, sizeof(double));
 
     if (*argv[1] == 'M') /* Mixed precision algorithm with qr in single */
         option = 1;
@@ -60,18 +60,18 @@ int main(int argc, char *argv[]){
             mpsymsqrtm(n, A, ldA, works, lwork, maxiter, info);
             t2 = my_wtime();
             for (int j = 0; j < 8; j++)
-                timeout[11 * i + j] = (double) works[j];
+                timeout[8 * i + j] = (double) works[j];
         } else {
             dsymsqrtm(n, A, ldA, work, lwork, info);
             t2 = my_wtime();
-            for (int j = 8; j < 11; j++)
-                timeout[11 * i + j] = work[j-8];
+            for (int j = 0; j < 3; j++)
+                timeout[8 * i + j] = work[j];
         }
         timelist[i] = t2 - t1;
     }
     ave_time = dave(repeat, timelist);
     printf("time = %.4f;\n", ave_time);
-    //dprintmat("T", 11, repeat, timeout, 11);
+    dprintmat("T", 8, repeat, timeout, 8);
 
     free(A);
     free(work);

@@ -6,7 +6,7 @@ UTILS = testfunc.o
 
 .PHONY: all clean
 
-TEST_SRCS = test_mpsymsqrtm_correctness.c test_mpsqrtm_correctness.c test_mpsymsqrtm_efficiency.c test_mpsqrtm_efficiency.c
+TEST_SRCS = test_mpsymsqrtm_correctness.c test_mpsqrtm_correctness.c test_cmpsqrtm_correctness.c test_mpsymsqrtm_efficiency.c test_mpsqrtm_efficiency.c test_cmpsqrtm_efficiency.c
 TEST_OBJS = $(patsubst %.c, %.o, $(TEST_SRCS))
 EXES = $(patsubst %.c, %.exe, $(TEST_SRCS))
 

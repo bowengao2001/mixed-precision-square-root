@@ -1,6 +1,7 @@
 #ifndef F77BLAS_LAPACK_H
 #define F77BLAS_LAPACK_H
 
+#include <complex.h>
 #include <string.h>
 #ifdef __cplusplus
 extern "C" {
@@ -49,18 +50,28 @@ void sgemm_(char *transA, char *transB, int *m, int *n, int *k, float *alpha, fl
         int *ldA, float *B, int *ldB, float *beta, float *C, int *ldC);
 void dgemm_(char *transA, char *transB, int *m, int *n, int *k, double *alpha, double *A,
         int *ldA, double *B, int *ldB, double *beta, double *C, int *ldC);
+void cgemm_(char *transA, char *transB, int *m, int *n, int *k, float complex *alpha, float complex *A,
+        int *ldA, float complex *B, int *ldB, float complex *beta, float complex *C, int *ldC);
+void zgemm_(char *transA, char *transB, int *m, int *n, int *k, double complex *alpha, double complex *A,
+        int *ldA, double complex *B, int *ldB, double complex *beta, double complex *C, int *ldC);
 
 void slacpy_(char *uplo, int *m, int *n, float *A, int *ldA, float *B, int *ldB);
 void dlacpy_(char *uplo, int *m, int *n, double *A, int *ldA, double *B, int *ldB);
+void clacpy_(char *uplo, int *m, int *n, float complex *A, int *ldA, float complex *B, int *ldB);
+void zlacpy_(char *uplo, int *m, int *n, double complex *A, int *ldA, double complex *B, int *ldB);
 
 float slange_(char *norm, int *m, int *n, float *A, int *ldA, float *work);
 double dlange_(char *norm, int *m, int *n, double *A, int *ldA, double *work);
+float clange_(char *norm, int *m, int *n, float complex *A, int *ldA, float *work);
+double zlange_(char *norm, int *m, int *n, double complex *A, int *ldA, double *work);
 
 void slascl2_(int *m, int *n, float *D, float *X, int *ldX);
 void dlascl2_(int *m, int *n, double *D, double *X, int *ldX);
 
 void slag2d_(int *m, int *n, float *As, int *ldAs, double *A, int *ldA, int *info);
 void dlag2s_(int *m, int *n, double *Ad, int *ldAd, float *A, int *ldA, int *info);
+void clag2z_(int *m, int *n, float complex *As, int *ldAs, double complex *A, int *ldA, int *info);
+void zlag2c_(int *m, int *n, double complex *Ad, int *ldAd, float complex *A, int *ldA, int *info);
 
 void ssyevd_(char *jobz, char *uplo, int *n, float *A, int *ldA, float *W,
         float *work, int *lwork, int *iwork, int *liwork, int *info);
@@ -86,16 +97,26 @@ void sgees_(char *jobvs, char *sort, int (*select)(float*, float*), int *n,
 void dgees_(char *jobvs, char *sort, int (*select)(double*, double*), int *n,
         double *A, int *ldA, int *sdim, double *wr, double *wi, double *vs,
         int *ldvs, double *work, int *lwork, int *bwork, int *info);
+void cgees_(char *jobvs, char *sort, int (*select)(float complex*), int *n, float complex *A,
+        int *ldA, int *sdim, float complex *w, float complex *vs, int *ldvs,
+        float complex *work, int *lwork, float *rwork, int *bwork, int *info);        
+void zgees_(char *jobvs, char *sort, int (*select)(double complex*), int *n, double complex *A,
+        int *ldA, int *sdim, double complex *w, double complex *vs, int *ldvs,
+        double complex *work, int *lwork, double *rwork, int *bwork, int *info);
 
 void ssyev_(char *jobz, char *uplo, int *n, float *A, int *ldA,
         float *w, float *work, int *lwork, int *info);
 void dsyev_(char *jobz, char *uplo, int *n, double *A, int *ldA,
         double *w, double *work, int *lwork, int *info);
 
-void strsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, float *a, int *ldA, 
-        float *b, int *ldB, float *c, int *ldC, float *scale, int *info);
-void dtrsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, double *a, int *ldA, 
-        double *b, int *ldB, double *c, int *ldC, double *scale, int *info);
+void strsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, float *A, int *ldA, 
+        float *B, int *ldB, float *C, int *ldC, float *scale, int *info);
+void dtrsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, double *A, int *ldA, 
+        double *B, int *ldB, double *C, int *ldC, double *scale, int *info);
+void ctrsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, float complex *A, int *ldA, 
+        float complex *B, int *ldB, float complex *C, int *ldC, float *scale, int *info);
+void ztrsyl_(char *trana, char *tranb, int *isgn, int *m, int *n, double complex *A, int *ldA, 
+        double complex *B, int *ldB, double complex *C, int *ldC, double *scale, int *info);
 
 #ifdef __cplusplus
 }

@@ -16,7 +16,7 @@
 
 int main(int argc, char *argv[]){
 
-    int n = N, ldA = N, maxiter = MAXITER, lwork = 2 * n * n, info = 0;
+    int n = N, ldA = N, lwork = 2 * n * n, info = 0;
     double one = 1.0, none = -1.0;
     double normA, error_norm;
     char uplo = 'U';
@@ -26,6 +26,8 @@ int main(int argc, char *argv[]){
     double *A2 = (double *)malloc(ldA * n * sizeof(double));
     double *work = (double *)malloc(lwork * sizeof(double));
     float *works = (float *)malloc(lwork * sizeof(float));
+
+    int maxiter = (int)(atoi(argv[1]));
 
     dgenspdmat(uplo, n, A, ldA, work);
     normA = dlange_("F", &n, &n, A, &ldA, work);

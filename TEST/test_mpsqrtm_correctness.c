@@ -11,7 +11,7 @@
 #define N 2048
 #endif
 #ifndef NBLOCKS
-#define NBLOCKS 16
+#define NBLOCKS 32
 #endif
 #ifndef MAXITER
 #define MAXITER 2
@@ -19,7 +19,7 @@
 
 int main(int argc, char *argv[]){
 
-    int n = N, ldA = N, NB = NBLOCKS, maxiter = MAXITER, lwork = 10 * n, info = 0;
+    int n = N, ldA = N, NB = NBLOCKS, lwork = 10 * n, info = 0;
     double one = 1.0, none = -1.0;
     double normA, error_norm;
 
@@ -30,6 +30,8 @@ int main(int argc, char *argv[]){
     float *works = (float *)malloc(lwork * sizeof(float));
     int *bwork = (int *)malloc(lwork * sizeof(int));
 
+    int maxiter = (int)(atoi(argv[1]));
+    
     dgenmat(n, n, A, ldA);
     normA = dlange_("F", &n, &n, A, &ldA, work);
     dlacpy_("A", &n, &n, A, &ldA, A1, &ldA);

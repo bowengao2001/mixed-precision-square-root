@@ -73,6 +73,7 @@ int mpsqrtm(int n, double *A, int ldA, int NB, float *works, int lwork, int *bwo
     /* Iterative refinement */
     for (int iter = 0; iter < maxiter; iter++){
         /* Compute the residual R = A - X^2 in double precision. */
+
         start = my_wtime();
         dlacpy_("A", &n, &n, Acopy, &ldA, A, &ldA);
         dgemm_("N", "N", &n, &n, &n, &dgamma, X, &ldX, X, &ldX, &dalpha, A, &ldA);
@@ -89,7 +90,7 @@ int mpsqrtm(int n, double *A, int ldA, int NB, float *works, int lwork, int *bwo
 
         /* Compute Sylvester equation with block recursion. */
         start = my_wtime();
-        inner(n, n, NB, U, ldA, U, ldA, As, ldA, works);
+        sinner(n, n, NB, U, ldA, U, ldA, As, ldA, &scale);
         end = my_wtime();
         time[5] += end - start;
 
