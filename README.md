@@ -12,4 +12,4 @@ In the TEST folder, there are several test files:
 Paper:
 A mixed precision algorithm for the matrix square root. Bowen Gao, Daniel Kressner, and Meiyue Shao. (2026) arXiv:2607.12430
 
-Copyright: All rights preserved
+Copyright: All rights reserved
